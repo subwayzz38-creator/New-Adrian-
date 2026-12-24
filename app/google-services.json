@@ -1,0 +1,25 @@
+{
+  "project_info": {
+    "project_number": "1",
+    "project_id": "adrian-build-placeholder",
+    "storage_bucket": "adrian-build-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1:android:1",
+        "android_client_info": {
+          "package_name": "com.adrian.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "placeholder"
+        }
+      ],
+      "services": {}
+    }
+  ],
+  "configuration_version": "1"
+}
