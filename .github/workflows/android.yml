@@ -29,6 +29,41 @@ jobs:
       - name: Download MediaPipe object detector model
         run: |
           curl -L --fail --retry 3 "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite" -o app/src/main/assets/object_detector.tflite
+      - name: Configure Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          else
+            cat > app/google-services.json <<'EOF'
+          {
+            "project_info": {
+              "project_number": "1",
+              "project_id": "adrian-build-placeholder",
+              "storage_bucket": "adrian-build-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:1:android:1",
+                  "android_client_info": {
+                    "package_name": "com.adrian.assistant"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "placeholder"
+                  }
+                ],
+                "services": {}
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
       - name: Upload APK
