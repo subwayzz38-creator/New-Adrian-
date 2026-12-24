@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ADRIAN</string>
+    <string name="accessibility_description">Lets ADRIAN search for a chat or group inside WhatsApp and type text you dictated. ADRIAN never presses Send.</string>
+</resources>
