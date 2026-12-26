@@ -102,7 +102,7 @@ class AdrianAssistantService : Service() {
         try {
             ServiceCompat.startForeground(
                 this, NOTIFICATION_ID, buildNotification(),
-                if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0
             )
         } catch (e: Exception) {
             stopSelf()
@@ -167,6 +167,7 @@ class AdrianAssistantService : Service() {
 
     private fun startWake() {
         if (!wakeSupported || wakePaused || stopped) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
         destroyWake()
         wakeTriggered = false

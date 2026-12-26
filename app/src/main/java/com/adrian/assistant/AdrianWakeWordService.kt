@@ -38,7 +38,7 @@ class AdrianWakeWordService : Service() {
     }
 
     private fun startRecognition() {
-        if (stopped || listening) return
+        if (stopped || listening || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         try {
             if (recognizer == null) {
                 recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(this).also { sr ->
@@ -92,11 +92,9 @@ class AdrianWakeWordService : Service() {
     }
 
     private fun createChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getSystemService(NotificationManager::class.java).createNotificationChannel(
-                NotificationChannel("adrian_wake", "ADRIAN wake listener", NotificationManager.IMPORTANCE_LOW)
-            )
-        }
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel("adrian_wake", "ADRIAN wake listener", NotificationManager.IMPORTANCE_LOW)
+        )
     }
 
     private fun buildNotification(message: String): Notification {

@@ -19,6 +19,49 @@ android {
         versionName = "1.4.1"
     }
 
+    val releaseKeystorePath = (project.findProperty("RELEASE_KEYSTORE_PATH") as? String)
+        ?: System.getenv("RELEASE_KEYSTORE_PATH")
+    val releaseStorePassword = (project.findProperty("RELEASE_STORE_PASSWORD") as? String)
+        ?: System.getenv("RELEASE_STORE_PASSWORD")
+    val releaseKeyAlias = (project.findProperty("RELEASE_KEY_ALIAS") as? String)
+        ?: System.getenv("RELEASE_KEY_ALIAS")
+    val releaseKeyPassword = (project.findProperty("RELEASE_KEY_PASSWORD") as? String)
+        ?: System.getenv("RELEASE_KEY_PASSWORD")
+    val hasReleaseSigning = !releaseKeystorePath.isNullOrBlank() &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank() &&
+        file(releaseKeystorePath).exists()
+
+    signingConfigs {
+        create("debugConfig") {
+            storeFile = file("${rootDir}/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debugConfig")
+        }
+        release {
+            isMinifyEnabled = false
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
