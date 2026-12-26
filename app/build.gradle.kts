@@ -33,7 +33,7 @@ android {
         !releaseKeyPassword.isNullOrBlank() &&
         file(releaseKeystorePath).exists()
 
-    signingConfigs {  }
+    signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = file(releaseKeystorePath!!)
